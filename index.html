@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CORS Test - Index</title>
+</head>
+<body>
+
+<h2>CORS Test - index.html</h2>
+<button onclick="fetchData()">Fetch Data</button>
+
+<pre id="output"></pre>
+
+<script>
+function fetchData() {
+    fetch("http://tanmayaroutb2.s3-website.ap-south-1.amazonaws.com/second.html")  // Change host/port if needed
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById("output").innerText = data;
+        })
+        .catch(error => {
+            document.getElementById("output").innerText = "Error: " + error;
+        });
+}
+</script>
+
+</body>
+</html>
